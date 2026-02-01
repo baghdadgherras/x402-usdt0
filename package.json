@@ -1,0 +1,24 @@
+{
+  "name": "x402-usdt0",
+  "type": "module",
+  "scripts": {
+    "setup": "node bin/setup.js",
+    "demo:http": "concurrently \"node x402/server.js\" \"npm run dev --prefix demo/http\"",
+    "demo:mcp": "npm run build --prefix demo/mcp && concurrently \"node x402/server.js\" \"node demo/mcp/dashboard.js\""
+  },
+  "dependencies": {
+    "@x402/core": "^2.2.0",
+    "@x402/evm": "^2.2.0",
+    "@x402/express": "^2.2.0",
+    "@x402/fetch": "^2.2.0",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@semanticpay/wdk-wallet-evm-x402-facilitator": "github:SemanticPay/wdk-wallet-evm-x402-facilitator",
+    "@tetherto/wdk-wallet-evm": "github:HumanRupert/wdk-wallet-evm#feat/add-typedData",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
